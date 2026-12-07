@@ -1021,13 +1021,13 @@ async fn destination_policies_return_actual_renamed_path_and_guard_replace() {
         fs::read(base.join("source/data.txt")).unwrap(),
         b"old contents"
     );
+    let renamed = base.join("source").join("data (1).txt");
+    assert_eq!(fs::read(&renamed).unwrap(), b"new contents");
+    let receipt = completed.remote_receipt.unwrap();
     assert_eq!(
-        fs::read(base.join("source/data (1).txt")).unwrap(),
-        b"new contents"
+        Path::new(&receipt.files[0].absolute_path),
+        renamed.as_path()
     );
-    assert!(completed.remote_receipt.unwrap().files[0]
-        .absolute_path
-        .ends_with("source/data (1).txt"));
 
     let selection = fx.prepare();
     let (_, previous_hash, _) = files::hash_file(&base.join("source/data.txt")).unwrap();
