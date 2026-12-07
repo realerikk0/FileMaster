@@ -1,0 +1,47 @@
+name: Build and verify FileMaster
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.93.0'
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --no-default-features --locked
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --lib remote::native --locked
+      - run: cargo check --manifest-path src-tauri/Cargo.toml --locked
+      - if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - if: runner.os == 'macOS'
+        run: brew install sevenzip
+      - if: runner.os == 'macOS'
+        run: npm run package:release -- macos
+      - if: runner.os == 'Windows'
+        run: npm run package:release -- windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FileMaster-${{ runner.os }}
+          path: artifacts/releases/FileMaster_*/
+          if-no-files-found: error

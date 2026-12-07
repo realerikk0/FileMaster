@@ -1,0 +1,13 @@
+node_modules/
+dist/
+target/
+src-tauri/target/
+.DS_Store
+*.log
+artifacts/
+.playwright-mcp/
+src-tauri/gen/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

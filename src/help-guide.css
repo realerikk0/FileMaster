@@ -1,0 +1,274 @@
+.modal.help-guide {
+  animation: none;
+  display: flex;
+  flex-direction: column;
+  width: 960px;
+  height: min(840px, calc(100vh - 48px));
+  height: min(840px, calc(100dvh - 48px));
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  overflow: hidden;
+  color: #253047;
+}
+
+.help-guide .modal-header {
+  flex-shrink: 0;
+  gap: 16px;
+  padding: 22px 28px;
+  margin: 0;
+  border-bottom: 1px solid #e5eaf1;
+}
+
+.help-guide .modal-header h2 {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.help-guide__layout {
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+
+.help-guide__navigation {
+  padding: 25px 14px;
+  background: #f7f9fc;
+  border-right: 1px solid #e5eaf1;
+  overflow-y: auto;
+}
+
+.help-guide__navigation-label {
+  padding: 0 12px;
+  margin-bottom: 14px;
+  color: #5a6880;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.help-guide__navigation button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 5px;
+  border-radius: 7px;
+  background: transparent;
+  color: #30415c;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.help-guide__navigation button:hover,
+.help-guide__navigation button:focus-visible {
+  background: #e7eefc;
+  color: #254fc0;
+}
+
+.help-guide__reading {
+  min-width: 0;
+  min-height: 0;
+  padding: 26px 32px 40px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  font-size: 15px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.help-guide__reading:focus-visible {
+  outline: 2px solid #98b2ff;
+  outline-offset: -3px;
+}
+
+.help-guide__reading p + p,
+.help-guide__reading ul + p,
+.help-guide__reading ol + p,
+.help-guide__table + p {
+  margin-top: 20px;
+}
+
+.help-guide__introduction {
+  padding-bottom: 27px;
+  border-bottom: 1px solid #e5eaf1;
+}
+
+.help-guide__introduction p:first-child {
+  color: #52627a;
+  font-size: 13px;
+}
+
+.help-guide__section {
+  margin-top: 38px;
+}
+
+.help-guide__section + .help-guide__section {
+  margin-top: 46px;
+}
+
+.help-guide__section h3 {
+  margin: 0 0 20px;
+  color: #192c48;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.help-guide__section h3:focus-visible {
+  outline: 2px solid #98b2ff;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+.help-guide__section h4 {
+  margin: 24px 0 12px;
+  font-size: 16px;
+}
+
+.help-guide__reading ul,
+.help-guide__reading ol {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.help-guide__reading li + li {
+  margin-top: 14px;
+}
+
+.help-guide__reading li::marker {
+  color: #3866a9;
+  font-weight: 650;
+}
+
+.help-guide__reading strong {
+  color: #1d2c43;
+  font-weight: 650;
+}
+
+.help-guide__reading code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #f0f3f8;
+  color: #263d63;
+  font-size: 0.9em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.help-guide__table {
+  width: 100%;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.help-guide__table table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.help-guide__table th,
+.help-guide__table td {
+  padding: 13px 15px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.help-guide__table th {
+  background: #f0f4fa;
+  color: #263b59;
+  font-weight: 650;
+}
+
+.help-guide__table th:first-child,
+.help-guide__table td:first-child {
+  width: 29%;
+}
+
+.help-guide__table tbody tr {
+  border-top: 1px solid #e4e9f1;
+}
+
+.help-guide__footer {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  padding: 14px 28px;
+  border-top: 1px solid #e5eaf1;
+  background: #fff;
+}
+
+.help-guide__footer button {
+  padding: 9px 20px;
+  border: 1px solid #dce3ef;
+  border-radius: 7px;
+  background: #f6f8fc;
+  color: #30415c;
+  line-height: 1.5;
+}
+
+.help-guide__footer button:hover {
+  background: #e9effa;
+}
+
+@media (max-width: 650px) {
+  .modal.help-guide {
+    height: calc(100vh - 24px);
+    height: calc(100dvh - 24px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    max-width: calc(100vw - 24px);
+  }
+
+  .help-guide .modal-header {
+    padding: 16px 20px;
+  }
+
+  .help-guide .modal-header h2 {
+    font-size: 18px;
+  }
+
+  .help-guide__layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .help-guide__navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px 14px;
+    border-right: 0;
+    border-bottom: 1px solid #e5eaf1;
+  }
+
+  .help-guide__navigation-label {
+    display: none;
+  }
+
+  .help-guide__navigation button {
+    width: auto;
+    padding: 7px 9px;
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .help-guide__reading {
+    padding: 22px 20px 32px;
+  }
+
+  .help-guide__table th,
+  .help-guide__table td {
+    padding: 10px;
+  }
+
+  .help-guide__footer {
+    padding: 12px 20px;
+  }
+}

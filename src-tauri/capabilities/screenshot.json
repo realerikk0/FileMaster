@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "screenshot",
+  "description": "Local screenshot selection windows",
+  "windows": ["screenshot-*"],
+  "permissions": ["core:default"]
+}

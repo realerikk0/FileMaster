@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "remote-activity",
+  "description": "Draggable local host collaboration indicator",
+  "windows": ["remote-activity"],
+  "permissions": ["core:default", "core:window:allow-start-dragging"]
+}

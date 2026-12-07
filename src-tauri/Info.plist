@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>NSLocalNetworkUsageDescription</key><string>FileMaster 需要访问局域网，与网络中的设备直接传输文件。</string>
+<key>NSScreenCaptureUsageDescription</key><string>FileMaster 需要屏幕录制权限来框选本机截图，或在允许远程控制后向已授权设备共享屏幕。</string>
+</dict></plist>
